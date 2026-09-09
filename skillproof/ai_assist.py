@@ -10,7 +10,7 @@ from skillproof.models import Question, SkillCandidate, ScoredAssessment
 from skillproof.report import evidence_status, gap_priority, gap_reason, learning_plan_rows
 
 # Configuration for stability
-GEMINI_MODEL = "gemini-3.5-flash"
+GEMINI_MODEL = "gemini-2.5-flash"
 EMBEDDING_MODEL = "models/gemini-embedding-2"
 
 # These endpoints are now handled by the SDK
@@ -160,7 +160,7 @@ def generate_ai_answer_audit(skill: SkillCandidate, question: Question, displaye
 def transcribe_audio(audio_bytes: bytes, api_key: str) -> str:
     """Uses official SDK for multimodal transcription with silence handling."""
     configure_genai(api_key)
-    model = genai.GenerativeModel(model_name="gemini-3.5-flash")
+    model = genai.GenerativeModel(model_name="gemini-2.5-flash")
     
     try:
         response = model.generate_content([
